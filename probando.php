@@ -29,7 +29,7 @@ if (!$resultado) {
 <div class="contenedor">
   <header class="header">
     <div class="logo">
-      <img src="images.jpg" alt="Logo de la marca">
+      <img src="facha.jpg" alt="Logo de la marca">
     </div>
 
     <div class="btn">

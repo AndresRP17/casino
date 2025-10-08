@@ -24,7 +24,7 @@ $saldo = $total_ingresos - $total_egresos;
 
 <div class="contenedor">
   <header class="header mb-4">
-    <div class="logo"><img src="images.jpg" alt="Logo"></div>
+    <div class="logo"><img src="facha.jpg" alt="Logo"></div>
     <div class="btn"><a href="probando.php" class="btn btn-success">Volver</a></div>
   </header>
 
