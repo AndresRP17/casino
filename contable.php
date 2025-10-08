@@ -103,12 +103,20 @@ $saldo = $total_ingresos - $total_egresos;
         ?>
       </select>
     </div>
+    <div class="col-md-2">
+      <label>Plataforma</label>
+      <select id="plataforma" class="form-select">
+        <option value="">Todas</option>
+        <option value="Maquina">Maquina</option>
+        <option value="Online">Online</option>
+        <option value="Ruleta">Ruleta</option>
+      </select>
   </div>
+</div>
 
   <!-- Tabla + Paginacion -->
   <div id="tabla-movimientos"></div>
 
-</div>
 
 <script>
 // Función para cargar tabla con filtros y paginación
@@ -118,6 +126,8 @@ function cargarTabla(pagina=1){
     var usuario = $('#usuario').val();
     var accion = $('#accion').val();
     var cliente = $('#cliente').val();
+    var plataforma = $('#plataforma').val(); // <-- capturamos el nuevo filtro
+
 
     $.get('tabla_contable_ajax.php', {
         ajax:1,
@@ -126,7 +136,8 @@ function cargarTabla(pagina=1){
         usuario:usuario,
         accion:accion,
         cliente:cliente,
-        pagina:pagina
+        pagina:pagina,
+        plataforma:plataforma
     }, function(data){
         $('#tabla-movimientos').html(data);
     });
@@ -135,7 +146,7 @@ function cargarTabla(pagina=1){
 cargarTabla(); // inicializar tabla
 
 // Detectar cambios en filtros
-$('#mes, #anio, #usuario, #accion, #cliente').on('change', function(){
+$('#mes, #anio, #usuario, #accion, #cliente, #plataforma').on('change', function(){
     cargarTabla();
 });
 

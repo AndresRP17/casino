@@ -13,6 +13,8 @@ if(!empty($_GET['anio'])) $filtros[] = "YEAR(c.fecha) = ".intval($_GET['anio']);
 if(!empty($_GET['usuario'])) $filtros[] = "c.usuario = '".mysqli_real_escape_string($conx,$_GET['usuario'])."'";
 if(!empty($_GET['accion'])) $filtros[] = "o.accion = '".mysqli_real_escape_string($conx,$_GET['accion'])."'";
 if(!empty($_GET['cliente'])) $filtros[] = "c.cliente = '".mysqli_real_escape_string($conx,$_GET['cliente'])."'";
+if(!empty($_GET['plataforma'])) $filtros[] = "c.plataforma = '".mysqli_real_escape_string($conx,$_GET['plataforma'])."'";
+
 
 // Contar total registros
 $sql_total = "SELECT COUNT(*) as total FROM operaciones o LEFT JOIN clientes c ON o.id_cliente=c.id_cliente";
@@ -24,11 +26,16 @@ $total_paginas = ceil($total_registros / $por_pagina);
 $sql = "SELECT o.id_cliente, o.monto, o.accion, c.fecha, c.hora, c.cliente, c.usuario, c.plataforma, c.turno
         FROM operaciones o
         LEFT JOIN clientes c ON o.id_cliente=c.id_cliente";
+
 if(!empty($filtros)) $sql .= " WHERE ".implode(" AND ", $filtros);
 $sql .= " ORDER BY c.fecha DESC, c.hora DESC LIMIT $inicio,$por_pagina";
 
 $resultado = mysqli_query($conx,$sql);
-if(!$resultado) die("Error en la consulta: ".mysqli_error($conx));
+if(!$resultado){
+    die("Error en la consulta SQL: " . mysqli_error($conx) . "<br>Consulta: $sql");
+}
+
+
 
 // Tabla
 echo '<div class="table-responsive">';
