@@ -22,11 +22,18 @@ $saldo = $total_ingresos - $total_egresos;
 </head>
 <body>
 
-<div class="contenedor">
-  <header class="header mb-4">
-    <div class="logo"><img src="facha.jpg" alt="Logo"></div>
-    <div class="btn"><a href="probando.php" class="btn btn-success">Volver</a></div>
+  
+  <div class="contenedor">
+    <header class="header mb-4">
+      <div class="logo"><img src="facha.jpg" alt="Logo"></div>
+      <div class="btn">
+       <div class="btn"><a href="probando.php" class="btn btn-success">Volver</a></div>
+      <a href="login/logout.php" class="btn btn-success">Cerrar sesión</a>
+    </div>
   </header>
+  </div>
+
+
 
   <!-- Dashboard -->
   <div class="resumen-cards d-flex justify-content-center gap-3 flex-wrap mb-4">
@@ -53,8 +60,9 @@ $saldo = $total_ingresos - $total_egresos;
       <label>Mes</label>
       <select id="mes" class="form-select">
         <option value="">Todos</option>
-        <?php for($i=1;$i<=12;$i++): ?>
-            <option value="<?= $i ?>"><?= date('F', mktime(0,0,0,$i,1)) ?></option>
+        <?php setlocale(LC_TIME, 'es_ES.UTF-8', 'Spanish_Spain', 'es_AR.UTF-8');
+            for($i=1;$i<=12;$i++): ?>
+<option value="<?= $i ?>"><?= ucfirst(strftime('%B', mktime(0,0,0,$i,1))) ?></option>
         <?php endfor; ?>
       </select>
     </div>
