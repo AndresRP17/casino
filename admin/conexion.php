@@ -10,6 +10,4 @@ $conx = new mysqli($host, $usuario, $clave, $db);
 if ($conx-> connect_error) {
     die("Error de conexion " . $conx->connect_error);
 }
-
-
 ?>

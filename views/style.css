@@ -1,0 +1,204 @@
+/* ========================= */
+/* 🎨 Fondo y texto general  */
+/* ========================= */
+body {
+  background-color: #2c2f33; /* gris oscuro estilo Discord */
+  color: #f5f6fa;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ========================= */
+/* 🎨 Tarjetas (cards)       */
+/* ========================= */
+.card, .resumen-card {
+  background-color: #23272a;
+  color: #f5f6fa;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.resumen-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* 📌 Tarjetas chicas (columna derecha) */
+.small-card {
+  max-width: 220px;
+  margin: 0 auto;
+  padding: 12px;
+  background-color: #2e3338; /* un poco más claro que el fondo */
+  border: 1px solid #444;    /* borde sutil */
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+.small-card h3 { font-size: 1.3rem; font-weight: bold; }
+.small-card h5 { font-size: 1rem; color: #bbb; }
+
+/* ========================= */
+/* 🎨 Header                 */
+/* ========================= */
+
+.header a {
+  color: #f5f6fa;
+  text-decoration: none;
+  font-weight: 600;
+}
+.header a:hover {
+  color: #7289da;
+}
+
+/* ========================= */
+/* 🎨 Botones                */
+/* ========================= */
+.btn { border: none; }
+
+.btn-primary {
+  background-color: #7289da; /* azul estilo Discord */
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: #5b6eae;
+}
+
+.btn-outline-success {
+  border: 1px solid #43b581;
+  color: #43b581;
+}
+.btn-outline-success:hover {
+  color: #fff;
+}
+
+.btn-outline-danger {
+  border: 1px solid #f04747;
+  color: #f04747;
+}
+.btn-outline-danger:hover {
+  background-color: #f04747;
+  color: #fff;
+}
+/* Placeholders personalizados */
+.form-control::placeholder,
+textarea::placeholder {
+  color: #7289da;     /* azul estilo Discord */
+  font-style: italic; /* cursiva para diferenciar */
+  font-weight: 500;   /* más marcado */
+  opacity: 0.8;       /* un poquito transparente */
+}
+
+/* Placeholders personalizados */
+.form-control::placeholder,
+textarea::placeholder {
+  color: #7289da;     /* azul estilo Discord */
+  font-style: italic; /* cursiva para diferenciar */
+  font-weight: 500;   /* más marcado */
+  opacity: 0.8;       /* un poquito transparente */
+}
+
+/* ========================= */
+/* 🎨 Tablas                 */
+/* ========================= */
+.table-responsive {
+  background-color: #23272a;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.table {
+  background-color: #2c2f33;
+  color: #f5f6fa;
+}
+.table thead {
+  background-color: #23272a;
+  color: #f5f6fa;
+}
+
+.bg-light {
+  background-color: #1b3039 !important;
+  color: #f5f6fa !important;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #2e3136;
+}
+.table-hover tbody tr:hover {
+  background-color: #3a3f44;
+  transition: 0.3s;
+}
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* ========================= */
+/* 🎨 Formularios            */
+/* ========================= */
+.card-form {
+  background-color: #23272a;   /* fondo oscuro */
+  border: 1px solid #555;      /* borde visible */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  color: #f5f6fa;
+}
+.card-form .form-control, 
+.card-form .form-select {
+  background-color: #2e3338;
+  border: 1px solid #555;
+  color: #f5f6fa;
+}
+.card-form .form-control:focus, 
+.card-form .form-select:focus {
+  border-color: #7289da;
+  box-shadow: 0 0 5px rgba(114,137,218,0.7);
+}
+
+/* 🎨 Inputs generales */
+.form-control, .form-select {
+  background-color: #23272a;
+  color: #f5f6fa;
+  border: 1px solid #444;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #7289da;
+  box-shadow: 0 0 5px rgba(114,137,218,0.7);
+}
+
+/* ========================= */
+/* 🎨 Colores de textos      */
+/* ========================= */
+.text-success { color: #43b581 !important; font-weight: bold; }
+.text-danger { color: #f04747 !important; font-weight: bold; }
+
+header.header.bg-light {
+  background-color: #1b3039 !important;
+  color: #f5f6fa !important;
+}
+
+
+/* Botón Movimientos (outline-success) */
+.btn-outline-success {
+  border: 1px solid #43b581;
+  color: #43b581;
+}
+.btn-outline-success:hover {
+  background-color: #43b581 !important;
+  color: #fff !important;
+  box-shadow: 0 0 10px rgba(67,181,129,0.6);
+}
+
+/* Botón Cerrar sesión (outline-danger) */
+.btn-outline-danger {
+  border: 1px solid #f04747;
+  color: #f04747;
+}
+.btn-outline-danger:hover {
+  background-color: #f04747 !important;
+  color: #fff !important;
+  box-shadow: 0 0 10px rgba(240,71,71,0.6);
+}
+
+
