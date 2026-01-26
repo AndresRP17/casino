@@ -81,6 +81,7 @@ for ($i = 11; $i >= 0; $i--) {
     $total_mes = mysqli_fetch_assoc($res)['total'] ?? 0;
     $rendimientos[] = (float)$total_mes;
 }
+
 ?>
 
 
@@ -95,7 +96,6 @@ for ($i = 11; $i >= 0; $i--) {
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
-
 <body>
     
     
@@ -131,9 +131,7 @@ for ($i = 11; $i >= 0; $i--) {
   a, .nav-link {
     color: #61dafb !important; /* azul clarito para resaltar */
   }
-  a:hover, .nav-link:hover {
-    color: #1abc9c !important; /* verde agua al pasar el mouse */
-  }
+ 
 
   /* Inputs y selects */
   .form-control, .form-select {
@@ -164,21 +162,27 @@ for ($i = 11; $i >= 0; $i--) {
     background-color: #23272a !important;
   }
 
-  /* Botones */
-  .btn {
-    border: none !important;
-  }
-  .btn-primary {
-    background-color: #5865f2 !important;
-  }
-  .btn-danger {
-    background-color: #e74c3c !important;
-  }
-  .btn-success {
-    background-color: #2ecc71 !important;
-  }
-  
+  /* Botones success */
+.btn-outline-success:hover {
+    color: #fff !important;
+    background-color: #0d9759 !important;
+    border-color: #117447 !important;
+}
 
+/* Botones danger */
+.btn-outline-danger:hover {
+    color: #fff !important;
+    background-color: #f04747 !important;
+    border-color: #f04747 !important;
+}
+
+
+  /* Forzar hover del botón outline-success en contable.php */
+a.btn-outline-success:hover {
+    color: #fff !important;             /* letras blancas */
+    background-color: #43b581 !important; /* verde */
+    border-color: #43b581 !important;     /* borde */
+}
 </style>
 
  
@@ -198,7 +202,8 @@ for ($i = 11; $i >= 0; $i--) {
           <i class="bi bi-graph-up"></i> Volver
         </a>
       <?php endif; ?>
-      
+
+
       <!-- Todos ven cerrar sesión -->
       <a href="../login/logout.php" class="btn btn-outline-danger">
         <i class="bi bi-box-arrow-right"></i> Cerrar sesión
@@ -207,6 +212,8 @@ for ($i = 11; $i >= 0; $i--) {
   </header>
 </div>
 </div>
+
+
 
 
 <!-- Gráfico y saldos -->
@@ -311,10 +318,7 @@ for ($i = 11; $i >= 0; $i--) {
         <option value="">Todas</option>
         <option value="IngresoNormal">Ingreso</option>
         <option value="Premio">Premio</option>
-        <option value="IngresoClientes">Clientes Anteriores</option>
-        <option value="IngresoFichas">Fichas Anteriores</option>
         <option value="RetiroFichas">Retiro Fichas</option>
-        <option value="CierreClientes">Cierre Clientes</option>
         <option value="CierreFichas">Cierre Fichas</option>
         </select>
     </div>
@@ -355,12 +359,11 @@ function cargarTabla(pagina=1){
         accion:$('#accion').val(),
         cliente:$('#cliente').val(),
         caja: $('#caja').val(), // 👈 ACÁ
-        plataforma:$('#plataforma').val(),
         pagina:pagina
     }, function(data){ $('#tabla-movimientos').html(data); });
 }
 cargarTabla();
-$('#mes,#anio,#usuario,#accion,#cliente, #caja, #plataforma').on('change', function(){ cargarTabla(); });
+$('#mes,#anio,#usuario,#accion,#cliente, #caja').on('change', function(){ cargarTabla(); });
 $(document).on('click', '.pagina-link', function(e){ e.preventDefault(); cargarTabla($(this).data('pagina')); });
 
 // Gráfico

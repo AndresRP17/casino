@@ -75,8 +75,7 @@ if (!isset($_SESSION['usuario'])) {
 
         <button type="submit" class="card caja-card shadow-sm text-center p-4 w-100 border-0">
           <i class="bi bi-cash-coin display-3 text-success caja-icon"></i>
-          <h4 class="mt-3">Caja 1</h4>
-          <p class="text-muted mb-0">Operaciones principales</p>
+          <h4 class="mt-3">Caja 1 Facu</h4>
         </button>
       </form>
     </div>
@@ -88,8 +87,7 @@ if (!isset($_SESSION['usuario'])) {
 
         <button type="submit" class="card caja-card shadow-sm text-center p-4 w-100 border-0">
           <i class="bi bi-safe display-3 text-primary caja-icon"></i>
-          <h4 class="mt-3">Caja 2</h4>
-          <p class="text-muted mb-0">Caja secundaria</p>
+          <h4 class="mt-3">Caja 2 Socio</h4>
         </button>
       </form>
     </div>

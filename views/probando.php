@@ -211,17 +211,10 @@ $bonos = $conx->query("
               <option value="RetiroFichas">Retiro Fichas</option>
               <option value="Premio">Premio</option>
               <option value="Bono">Bono</option>
-              <option value="Propina">Propina</option>
               <option value="CierreFichas">Cierre Fichas</option>
             </select>
 
-            <label class="form-label">Plataforma</label>
-            <select class="form-select mb-2" id="plataforma" name="plataforma">
-              <option value="">Ninguna</option>
-              <option value="Argen">Argen</option>
-              <option value="Ganamos">Ganamos</option>
-              <option value="BET30">BET30</option>
-            </select>
+           
 
             <label class="form-label">Monto</label>
             <input type="number" class="form-control mb-2" id="monto" name="monto" step="0.01" placeholder="$$$" required>
@@ -239,17 +232,7 @@ $bonos = $conx->query("
 </div>
 
 
-      <!-- INFO + RESUMEN -->
-     <div class="col-12 col-md-5">
-      <div class="card shadow-sm bg-dark text-white h-100">
-        <div class="card-body text-center">
-          <h5 class="card-title mb-3">🕒 Info</h5>
-          <p class="mb-1">Turno: <span class="text-primary"><?= $turno ?></span></p>
-          <p class="mb-1">Responsable: <span class="text-info"><?= $_SESSION['usuario'] ?></span></p>
-          <p class="mb-0">Fecha: <span class="text-secondary"><?= $fecha_hoy ?></span></p>
-        </div>
-      </div>
-    </div>
+      
 
     <!-- Tarjeta Resumen -->
   
@@ -266,7 +249,6 @@ $bonos = $conx->query("
                 <tr>
                   <th>Hora</th>
                   <th>Acción</th>
-                  <th>Plataforma</th>
                   <th>Monto</th>
                   <th>Cliente</th>
               <?php if (isset($_SESSION['rol']) && in_array($_SESSION['rol'], ['admin','empleado'])): ?> 
@@ -295,9 +277,9 @@ $bonos = $conx->query("
                 ?>
                 <tr>
                   <td><?= $fila['hora'] ?></td>
-                  <td><?= $fila['accion'] ?></td>
-                  <td><?= $fila['plataforma'] ?: '-' ?></td>
-                  <td class="<?= $claseMonto ?>"><?= $montoFormateado ?></td>
+<td>
+  <?= str_replace('IngresoNormal', 'Ingreso Normal', $fila['accion']) ?>
+</td>                  <td class="<?= $claseMonto ?>"><?= $montoFormateado ?></td>
                   <td><?= $fila['cliente'] ?></td>
                   <td>
   <?php if (isset($_SESSION['rol']) && in_array($_SESSION['rol'], ['admin','empleado'])): ?>
@@ -318,66 +300,74 @@ $bonos = $conx->query("
 
   <!-- Columna derecha: Cards -->
 <div class="col-md-3">
-  <div class="row g-3">
+  <div class="row g-3 align-items-stretch">
 
-    <div class="col-12 col-md-6">
-      <div class="card p-3 text-center small-card bg-dark text-white">
+    <!-- Cards chicas -->
+    <div class="col-12 col-md-6 d-flex">
+      <div class="card p-3 text-center bg-dark text-white w-100">
         <h5>Inicio Clientes</h5>
         <h3 class="text-primary"><?= $textoInicioClientes ?></h3>
       </div>
     </div>
 
-    <div class="col-12 col-md-6">
-      <div class="card p-3 text-center small-card bg-dark text-white">
+    <div class="col-12 col-md-6 d-flex">
+      <div class="card p-3 text-center bg-dark text-white w-100">
         <h5>Cierre Clientes</h5>
         <h3 class="text-secondary"><?= number_format($cierreClientes,0,',','.') ?></h3>
       </div>
     </div>
 
- <div class="col-12 col-md-6">
-  <div class="card p-3 text-center small-card bg-dark text-white">
-    <h5>Inicio Fichas</h5>
-    <h3 class="text-primary"><?= number_format($inicioFichas, 0, ',', '.') ?></h3>
-  </div>
-</div>
-
-<div class="col-12 col-md-6">
-  <div class="card p-3 text-center small-card bg-dark text-white">
-    <h5>Cierre Fichas</h5>
-    <h3 class="text-secondary"><?= number_format($cierreFichas, 0, ',', '.') ?></h3>
-  </div>
-</div>
-
-    <!-- Nueva card: Propinas -->
-    <div class="col-12 col-md-6">
-      <div class="card p-3 text-center small-card bg-dark text-white">
-        <h5>Propinas</h5>
-        <h3 class="text-success">+<?= number_format($propinas,0,',','.') ?></h3>
+    <div class="col-12 col-md-6 d-flex">
+      <div class="card p-3 text-center bg-dark text-white w-100">
+        <h5>Inicio Fichas</h5>
+        <h3 class="text-primary"><?= number_format($inicioFichas, 0, ',', '.') ?></h3>
       </div>
     </div>
 
-    <!-- Nueva card: Bonos -->
-    <div class="col-12 col-md-6">
-      <div class="card p-3 text-center small-card bg-dark text-white">
-        <h5>Bonos</h5>
-        <h3 class="text-danger">-<?= number_format($bonos,0,',','.') ?></h3>
+    <div class="col-12 col-md-6 d-flex">
+      <div class="card p-3 text-center bg-dark text-white w-100">
+        <h5>Cierre Fichas</h5>
+        <h3 class="text-secondary"><?= number_format($cierreFichas, 0, ',', '.') ?></h3>
       </div>
     </div>
 
-    <!-- Tarjeta Resumen -->
-    <div class="col-12 col-md-5">
-      <div class="card shadow-sm bg-dark text-white h-300 center">
+    <!-- INFO -->
+    <div class="col-12 d-flex">
+      <div class="card shadow-sm bg-dark text-white w-100 d-flex flex-column justify-content-center">
         <div class="card-body text-center">
-          <h5 class="card-title mb-3">📊 Resumen</h5>
+          <h5 class="card-title mb-3">🕒 Info</h5>
           <p class="mb-1">
-            Ingresos: <span class="text-success">+$<?= number_format($ingresos,0,',','.') ?></span>
+            Turno: <span class="text-primary"><?= $turno ?></span>
+          </p>
+          <p class="mb-1">
+            Responsable: <span class="text-info"><?= $_SESSION['usuario'] ?></span>
           </p>
           <p class="mb-0">
-            Egresos: <span class="text-danger">-$<?= number_format($egresos,0,',','.') ?></span>
+            Fecha: <span class="text-secondary"><?= $fecha_hoy ?></span>
           </p>
         </div>
       </div>
     </div>
+
+    <!-- RESUMEN -->
+    <div class="col-12 d-flex">
+      <div class="card shadow-sm bg-dark text-white w-100 d-flex flex-column justify-content-center">
+        <div class="card-body text-center">
+          <h5 class="card-title mb-3">📊 Resumen</h5>
+          <p class="mb-1">
+            Ingresos:
+            <span class="text-success">
+              +$<?= number_format($ingresos, 0, ',', '.') ?>
+            </span>
+          </p>
+          <p class="mb-0">
+            Egresos:
+            <span class="text-danger">
+              -$<?= number_format($egresos, 0, ',', '.') ?>
+            </span>
+          </p>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -484,6 +474,3 @@ accion.addEventListener('change', () => {
 
 </body>
 </html>
-
-
-

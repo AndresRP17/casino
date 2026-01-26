@@ -64,7 +64,7 @@ echo '<table class="table table-striped table-hover align-middle mb-0">';
 echo '<thead class="table-dark text-center">
 <tr>
 <th>ID</th><th>Hora</th><th>Fecha</th><th>Turno</th><th>Acción</th>
-<th>Usuario</th><th>Plataforma</th><th>Monto</th><th>Cliente</th><th>Caja</th>
+<th>Usuario</th><th>Monto</th><th>Cliente</th><th>Caja</th>
 </tr></thead><tbody class="text-center">';
 
 // Mapeo para mostrar nombres más amigables
@@ -102,7 +102,6 @@ if($resultado->num_rows>0){
             <td>{$fila['turno']}</td>
             <td>{$accion_mostrar}</td>
             <td>{$fila['usuario']}</td>
-            <td>{$fila['plataforma']}</td>
             <td class='$clase_monto'>$signo$".number_format($fila['monto'],2,',','.')."</td>
             <td>{$fila['cliente']}</td>
             <td>{$fila['caja']}</td>

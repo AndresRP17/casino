@@ -48,9 +48,6 @@ body {
   text-decoration: none;
   font-weight: 600;
 }
-.header a:hover {
-  color: #7289da;
-}
 
 /* ========================= */
 /* 🎨 Botones                */
@@ -71,16 +68,14 @@ body {
 }
 .btn-outline-success:hover {
   color: #fff;
+  background-color: black;
 }
 
 .btn-outline-danger {
   border: 1px solid #f04747;
   color: #f04747;
 }
-.btn-outline-danger:hover {
-  background-color: #f04747;
-  color: #fff;
-}
+
 /* Placeholders personalizados */
 .form-control::placeholder,
 textarea::placeholder {
@@ -171,7 +166,7 @@ textarea::placeholder {
 /* 🎨 Colores de textos      */
 /* ========================= */
 .text-success { color: #43b581 !important; font-weight: bold; }
-.text-danger { color: #f04747 !important; font-weight: bold; }
+.text-danger { color: #ebe2e2 !important; font-weight: bold; }
 
 header.header.bg-light {
   background-color: #1b3039 !important;
@@ -179,26 +174,5 @@ header.header.bg-light {
 }
 
 
-/* Botón Movimientos (outline-success) */
-.btn-outline-success {
-  border: 1px solid #43b581;
-  color: #43b581;
-}
-.btn-outline-success:hover {
-  background-color: #43b581 !important;
-  color: #fff !important;
-  box-shadow: 0 0 10px rgba(67,181,129,0.6);
-}
-
-/* Botón Cerrar sesión (outline-danger) */
-.btn-outline-danger {
-  border: 1px solid #f04747;
-  color: #f04747;
-}
-.btn-outline-danger:hover {
-  background-color: #f04747 !important;
-  color: #fff !important;
-  box-shadow: 0 0 10px rgba(240,71,71,0.6);
-}
 
 
